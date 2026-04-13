@@ -49,22 +49,11 @@ function create_task()
             }
         });
 }
-
-function updated_compinfo(data)
+function updated_compinfo(result)
 {
     $('#subspin').removeClass('fa-circle-o-notch');
     $('#subspin').removeClass('fa-spin');
-    console.log(data);
-    try {
-        if (data['result'] == 'error')
-        {
-            alert("updated_compinfo udpate failed: " + data['error']);
-        }
-    }
-    catch (e)
-    {
-        alert("updated_compinfo(2) failed: " + e);
-    }
+    console.log(result);
 }
 
 function save_compinfo()
