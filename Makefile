@@ -10,13 +10,13 @@
 TARGET=airScore
 DIR=airscore
 VERSION=0.99
-HTROOT=/var/www
+HTROOT=/var/www/html
 
 # Configure these
-MYSQLHOST=localhost
-MYSQLUSER=xc
-MYSQLPASSWORD=xxxxx
-CGIBIN=/usr/lib/cgi
+MYSQLHOST=airscore-mysql
+MYSQLUSER=root
+MYSQLPASSWORD=my-secret-pw
+CGIBIN=/usr/local/lib/site_perl/
 TRACKDIR=/var/airscore/tracks/
 DATABASE=xcdb
 
@@ -50,6 +50,7 @@ install:
 	$(INSTALL) -m 0644 $(HTML) $(HTROOT)
 	$(INSTALL) -m 0644 $(PHP_SRC) $(HTROOT)
 	cp -r images $(HTROOT)
+	cp -r js $(HTROOT)
 
 package:
 	-rm ../$(DIR)-$(VERSION)

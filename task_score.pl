@@ -57,6 +57,7 @@ if (-e "/var/lock/score_$tasPk")
     print "Scoring $tasPk in progress\n";
     exit 0;
 }
+print "Creating lock file /var/lock/score_$tasPk\n";
 `touch /var/lock/score_$tasPk`;
 
 if ($sleep_time > 0)

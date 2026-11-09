@@ -59,6 +59,8 @@ if (array_key_exists('score', $_REQUEST))
         $out = '';
         $retv = 0;
         exec(BINDIR . "task_score.pl $tasPk", $out, $retv);
+        echo implode("\n", $out);
+        echo "Exit code: $retv\n";
     }
     else
     {
@@ -261,10 +263,10 @@ else
         'serial' => '&class=2', 'women' => '&class=4', 'masters' => '&class=5', 'teams' => '&class=6' );
 }
 $cind = '';
-if ($cval != '')
-{
-    $cind = "&class=$cval";
-}
+// if ($cval != '')
+// {
+//     $cind = "&class=$cval";
+// }
 $copts = [];
 foreach ($classopts as $text => $url)
 {

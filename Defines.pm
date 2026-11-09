@@ -3,12 +3,12 @@
 # Some defines
 #
 
-*BINDIR = \'%CGIBIN%';
-*FILEDIR = \'%TRACKDIR%';
-*DATABASE = \'%DATABASE%';
-*MYSQLHOST = \'%MYSQLHOST%';
-*MYSQLUSER = \'%MYSQLUSER%';
-*MYSQLPASSWORD = \'%MYSQLPASSWORD%';
+*BINDIR = \'/usr/local/lib/site_perl/';
+*FILEDIR = \'/var/airscore/tracks/';
+*DATABASE = \'xcdb';
+*MYSQLHOST = \'airscore-mysql';
+*MYSQLUSER = \'root';
+*MYSQLPASSWORD = \'my-secret-pw';
 
 1;
 

@@ -167,6 +167,7 @@ if (-e "/var/lock/task_$tasPk")
     print "Task $tasPk already updating\n";
     exit 1;
 }
+print "Creating lock file /var/lock/score_$tasPk\n";
 `touch /var/lock/task_$tasPk`;
 
 # Work out all the task totals to make it easier later

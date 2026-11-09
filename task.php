@@ -6,6 +6,7 @@
 <div id="container">
 <div id="vhead"><h1>airScore admin</h1></div>
 <?php
+ini_set('memory_limit', '-1');
 require_once 'authorisation.php';
 require_once 'format.php';
 
@@ -62,18 +63,21 @@ function update_task($link,$tasPk, $old)
         $out = '';
         $retv = 0;
         exec(BINDIR . "task_up.pl $tasPk 0", $out, $retv);
+        echo '<pre>1: '; print_r($out); echo '</pre>';
     }
     elseif (($oldtype == 'free' || $newtype == 'free-pin') && $newtype == 'olc')
     {
         $out = '';
         $retv = 0;
         exec(BINDIR . "task_up.pl $tasPk 3", $out, $retv);
+        echo '<pre>2: '; print_r($out); echo '</pre>';
     }
     elseif ($goal == 'goal' && ($newstart != $oldstart or $newfinish != $oldfinish or $oldtype != $newtype or $oldclose != $newclose or $oldstop != $newstop))
     {
         $out = '';
         $retv = 0;
         exec(BINDIR . "task_up.pl $tasPk 2>&1", $out, $retv);
+        echo '<pre>3: '; print_r($out); echo '</pre>';
         if($retv != 0) {
             echo '<pre>'; print_r($out); echo '</pre>';
             throw new Exception($out[0]);
@@ -193,6 +197,7 @@ if (reqexists('trackcopy'))
         $result = mysql_query($query) or die('Failed to copy task tracks ' . mysql_error());
         // task_up
         exec(BINDIR . "task_up.pl $tasPk 2>&1", $out, $retv);
+        echo '<pre>4: '; print_r($out); echo '</pre>';
         if($retv != 0) {
             echo '<pre>'; print_r($out); echo '</pre>';
             throw new Exception($out[0]);
@@ -214,6 +219,7 @@ if (reqexists('copytask'))
     //$query = "update tblTask T set T.regPk=(select T2.regPk from tblTask T2 where T2.tasPk=$copytaskpk) where T.tasPk=$tasPk"
     //$result = mysql_query($query) or die('Failed to update task region ' . mysql_error());
     exec(BINDIR . "task_up.pl $tasPk 2>&1", $out, $retv);
+    echo '<pre>5: '; print_r($out); echo '</pre>';
     if($retv != 0) {
         echo '<pre>'; print_r($out); echo '</pre>';
         throw new Exception($out[0]);
@@ -294,6 +300,7 @@ if (reqexists('fullrescore'))
     $out = '';
     $retv = 0;
     exec(BINDIR . "task_up.pl $tasPk 2>&1", $out, $retv);
+    echo '<pre>6: '; print_r($out); echo '</pre>';
     if($retv != 0) {
         echo '<pre>'; print_r($out); echo '</pre>';
         throw new Exception($out[0]);
@@ -373,6 +380,7 @@ if (reqexists('delete'))
     $out = '';
     $retv = 0;
     exec(BINDIR . "task_up.pl $tasPk 2>&1", $out, $retv);
+    echo '<pre>7: '; print_r($out); echo '</pre>';
     if($retv != 0) {
         echo '<pre>'; print_r($out); echo '</pre>';
         throw new Exception($out[0]);
@@ -398,6 +406,7 @@ if (reqexists('update'))
     $out = '';
     $retv = 0;
     exec(BINDIR . "task_up.pl $tasPk 2>&1", $out, $retv);
+    echo '<pre>8: '; print_r($out); echo '</pre>';
     if($retv != 0) {
         echo '<pre>'; print_r($out); echo '</pre>';
         throw new Exception($out[0]);

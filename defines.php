@@ -1,9 +1,9 @@
 <?php
-define('BINDIR', '%CGIBIN%');
-define('FILEDIR', '%TRACKDIR%');
-define('DATABASE', '%DATABASE%');
-define('MYSQLHOST', '%MYSQLHOST%');
-define('MYSQLUSER', '%MYSQLUSER%');
-define('MYSQLPASSWORD', '%MYSQLPASSWORD%');
+define('BINDIR', '/usr/local/lib/site_perl/');
+define('FILEDIR', '/var/airscore/tracks/');
+define('DATABASE', 'xcdb');
+define('MYSQLHOST', 'airscore-mysql');
+define('MYSQLUSER', 'root');
+define('MYSQLPASSWORD', 'my-secret-pw');
 ?>
 
